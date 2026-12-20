@@ -1,0 +1,7 @@
+# Netlify: 유니티 웹 빌드 파일 (gzip으로 묶인 채로 두고, 게임 쪽에서 풉니다)
+/Build/Web.data.unityweb
+  Content-Type: application/octet-stream
+/Build/Web.framework.js.unityweb
+  Content-Type: application/octet-stream
+/Build/Web.wasm.unityweb
+  Content-Type: application/octet-stream
