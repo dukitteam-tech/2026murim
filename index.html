@@ -8,6 +8,47 @@
     <link rel="stylesheet" href="TemplateData/style.css">
   <style id="murim-bg">html,body{background:#000;} #unity-container.unity-mobile{top:0;left:0;width:100%;height:calc(100% - 56px);height:calc(100dvh - 56px);} .nobadge #unity-container.unity-mobile{height:100%;height:100dvh;}</style>
 <script>if(!/netlify/.test(location.host))document.documentElement.className+=" nobadge";</script>
+<!-- murim-pwa: 홈 화면에 추가하면 주소창 없이 꽉 찬 화면으로 열린다 -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="여백강호">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#murim-tip{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;max-width:92%;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.78);color:#eee;font:13px/1.4 sans-serif;text-align:center}
+#murim-tip b{color:#fff}
+#murim-tip button{margin-left:8px;background:none;border:1px solid #888;color:#ccc;border-radius:4px;font-size:12px}
+</style>
+<script>
+(function () {
+  var standalone = window.navigator.standalone || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+  var ios = /iPhone|iPod/.test(navigator.userAgent);
+  var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (!mobile || standalone) return;
+  // 안드로이드 등: 첫 터치에서 전체 화면 (아이폰 사파리는 막혀 있어 안내만 띄운다)
+  var el = document.documentElement;
+  if (!ios && el.requestFullscreen) {
+    var go = function () {
+      if (!document.fullscreenElement) el.requestFullscreen({ navigationUI: 'hide' }).then(function () {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+      }).catch(function () {});
+    };
+    document.addEventListener('touchend', go, { passive: true });
+    return;
+  }
+  if (localStorage.getItem('murim_tip_off')) return;
+  window.addEventListener('load', function () {
+    var tip = document.createElement('div');
+    tip.id = 'murim-tip';
+    tip.innerHTML = '꽉 찬 화면으로 하려면 사파리 <b>공유 → 홈 화면에 추가</b> 후 그 아이콘으로 여세요.<button>닫기</button>';
+    tip.querySelector('button').onclick = function () { localStorage.setItem('murim_tip_off', '1'); tip.remove(); };
+    document.body.appendChild(tip);
+    setTimeout(function () { if (tip.parentNode) tip.remove(); }, 12000);
+  });
+})();
+</script>
 </head>
   <body>
     <div id="unity-container" class="unity-desktop">
